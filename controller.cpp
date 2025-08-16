@@ -8,6 +8,8 @@
 #include <nlohmann/json.hpp>
 #include <optional>
 
+const char* CONFIG_DIR_NAME = "qtotop";
+
 Controller::Controller() {
     load();
 }
@@ -64,13 +66,13 @@ std::optional<Token*> Controller::get_token(long id) {
 
 std::optional<std::string> get_save_path() {
     if (auto env = std::getenv("XDG_CONFIG_HOME")) {
-        return std::string(env) + "/qttotop";
+        return std::string(env) + "/" + CONFIG_DIR_NAME;
     } else
     if (auto env = std::getenv("HOME")) {
-        return std::string(env) + "/.config/qttotop";
+        return std::string(env) + "/.config/" + CONFIG_DIR_NAME;
     } else
     if (auto env = std::getenv("appdata")) {
-        return std::string(env) + "/Roaming/qtotop";
+        return std::string(env) + "/Roaming/" + CONFIG_DIR_NAME;
     }
 
     return std::nullopt;

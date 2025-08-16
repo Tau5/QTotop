@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.31)
-project(qtTopt LANGUAGES CXX)
+project(qtotop LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_AUTOMOC ON)
@@ -23,7 +23,7 @@ include_directories(
         Totop/include
 )
 
-add_executable(qtTopt
+add_executable(qtotop
         main_window.ui
         new_token.ui
         token.ui
@@ -40,7 +40,7 @@ add_executable(qtTopt
         token_widget.h
 )
 
-target_link_libraries(qtTopt
+target_link_libraries(qtotop
         Qt::Core
         Qt::Gui
         Qt::Widgets
@@ -48,5 +48,5 @@ target_link_libraries(qtTopt
         nlohmann_json::nlohmann_json
 )
 
-add_compile_options(qtTopt --fsanitize=thread)
+add_compile_options(qtotop --fsanitize=thread)
 
